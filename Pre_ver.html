@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Agentic AI - Technical Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: auto;
+        }
+
+        .container {
+            min-width: 1600px;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #ea4335 100%);
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(66, 133, 244, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .architecture-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border: 2px solid rgba(66, 133, 244, 0.3);
+        }
+
+        .layer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .layer::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            border-radius: 5px;
+        }
+
+        .layer-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #4285f4;
+            margin-right: 30px;
+            text-shadow: 0 0 20px rgba(66, 133, 244, 0.5);
+            min-width: 60px;
+        }
+
+        .layer-content {
+            flex: 1;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .layer-info {
+            flex: 1;
+        }
+
+        .layer-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .layer-description {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.3);
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .component {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(66, 133, 244, 0.3);
+        }
+
+        .component-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .component-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: #4285f4;
+            margin-bottom: 5px;
+        }
+
+        .component-desc {
+            font-size: 0.8em;
+            color: #b0b0b0;
+        }
+
+        .data-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(66, 133, 244, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(66, 133, 244, 0.3);
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #ea4335;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .agent-ecosystem {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .agent-card {
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(66, 133, 244, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4285f4, #34a853, #ea4335);
+        }
+
+        .agent-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .agent-capabilities {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .agent-capabilities li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #b0b0b0;
+            font-size: 0.95em;
+        }
+
+        .agent-capabilities li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            color: #34a853;
+            font-size: 1.2em;
+        }
+
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .metric {
+            background: rgba(234, 67, 53, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(234, 67, 53, 0.3);
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #ea4335;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            color: #b0b0b0;
+        }
+
+        .api-connections {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .api-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .security-layer {
+            background: linear-gradient(135deg, rgba(234, 67, 53, 0.1), rgba(255, 193, 7, 0.1));
+            border: 2px solid rgba(234, 67, 53, 0.3);
+        }
+
+        .monitoring-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dashboard-widget {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .widget-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #4285f4;
+            margin-bottom: 15px;
+        }
+
+        .real-time-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #34a853;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 1s infinite;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                min-width: auto;
+                padding: 10px;
+            }
+            
+            .layer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .components-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏙️ Smart City Agentic AI Architecture</h1>
+            <p>Enterprise-Grade Technical Blueprint for Urban Data Intelligence</p>
+        </div>
+
+        <div class="architecture-container">
+            <!-- Layer 1: Data Sources -->
+            <div class="layer">
+                <div class="layer-number">01</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🌐 Multi-Source Data Ingestion Layer</div>
+                        <div class="layer-description">
+                            Real-time data collection from heterogeneous IoT infrastructure, handling 10M+ events/second with sub-100ms latency.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">MQTT/CoAP Protocols</span>
+                            <span class="tech-item">Edge Computing</span>
+                            <span class="tech-item">Protocol Buffers</span>
+                            <span class="tech-item">Time Series DB</span>
+                        </div>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component">
+                            <div class="component-icon">🚦</div>
+                            <div class="component-title">Traffic Sensors</div>
+                            <div class="component-desc">5000+ sensors, 1Hz sampling</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🌍</div>
+                            <div class="component-title">Environmental IoT</div>
+                            <div class="component-desc">Air quality, noise, weather</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📱</div>
+                            <div class="component-title">Citizen Mobile</div>
+                            <div class="component-desc">App data, service requests</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📹</div>
+                            <div class="component-title">Video Analytics</div>
+                            <div class="component-desc">2000+ cameras, 4K streams</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-flow">
+                <span>Real-time Data Streams</span>
+                <div class="flow-arrow">⬇️</div>
+                <span>Processing Pipeline</span>
+                <div class="flow-arrow">⬇️</div>
+                <span>AI Analysis</span>
+                <div class="flow-arrow">⬇️</div>
+                <span>Autonomous Actions</span>
+            </div>
+
+            <!-- Layer 2: Message Streaming -->
+            <div class="layer">
+                <div class="layer-number">02</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">📨 Enterprise Message Streaming (Pub/Sub)</div>
+                        <div class="layer-description">
+                            Fault-tolerant message ingestion with automatic scaling, dead letter queues, and exactly-once delivery guarantees.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">Apache Kafka Protocol</span>
+                            <span class="tech-item">Auto-scaling</span>
+                            <span class="tech-item">Message Ordering</span>
+                            <span class="tech-item">Schema Registry</span>
+                        </div>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <div class="metric-value">10M+</div>
+                                <div class="metric-label">Msgs/sec</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">99.9%</div>
+                                <div class="metric-label">Availability</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">&lt;50ms</div>
+                                <div class="metric-label">Latency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 3: Stream Processing -->
+            <div class="layer">
+                <div class="layer-number">03</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🌊 Real-time Stream Processing (Dataflow)</div>
+                        <div class="layer-description">
+                            Apache Beam-based ETL pipelines with windowing, state management, and complex event processing for real-time analytics.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">Apache Beam</span>
+                            <span class="tech-item">Windowing Functions</span>
+                            <span class="tech-item">State & Timers</span>
+                            <span class="tech-item">Side Inputs</span>
+                        </div>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component">
+                            <div class="component-icon">🔄</div>
+                            <div class="component-title">Data Enrichment</div>
+                            <div class="component-desc">Context injection, geo-coding</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🧹</div>
+                            <div class="component-title">Data Cleansing</div>
+                            <div class="component-desc">Outlier detection, validation</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">⚡</div>
+                            <div class="component-title">CEP Engine</div>
+                            <div class="component-desc">Pattern matching, rules</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📊</div>
+                            <div class="component-title">Aggregations</div>
+                            <div class="component-desc">Time-window analytics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 4: Data Storage -->
+            <div class="layer">
+                <div class="layer-number">04</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🗄️ Hybrid Data Architecture (Storage + BigQuery)</div>
+                        <div class="layer-description">
+                            Multi-tier storage strategy: Hot data in BigQuery for analytics, warm data in Cloud Storage, cold data archived with lifecycle policies.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">Columnar Storage</span>
+                            <span class="tech-item">Data Partitioning</span>
+                            <span class="tech-item">Lifecycle Management</span>
+                            <span class="tech-item">Data Lineage</span>
+                        </div>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component">
+                            <div class="component-icon">🔥</div>
+                            <div class="component-title">Hot Storage</div>
+                            <div class="component-desc">BigQuery (Last 30 days)</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🌡️</div>
+                            <div class="component-title">Warm Storage</div>
+                            <div class="component-desc">Cloud Storage (6 months)</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">❄️</div>
+                            <div class="component-title">Cold Archive</div>
+                            <div class="component-desc">Nearline/Coldline (7 years)</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🔍</div>
+                            <div class="component-title">Data Catalog</div>
+                            <div class="component-desc">Metadata management</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 5: AI/ML Platform -->
+            <div class="layer">
+                <div class="layer-number">05</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🧠 AI/ML Platform (Vertex AI)</div>
+                        <div class="layer-description">
+                            Unified ML platform with AutoML, custom models, feature store, and MLOps pipelines for continuous model training and deployment.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">TensorFlow/PyTorch</span>
+                            <span class="tech-item">AutoML</span>
+                            <span class="tech-item">Feature Store</span>
+                            <span class="tech-item">Model Registry</span>
+                        </div>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component">
+                            <div class="component-icon">🤖</div>
+                            <div class="component-title">Computer Vision</div>
+                            <div class="component-desc">Object detection, OCR</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📝</div>
+                            <div class="component-title">NLP Models</div>
+                            <div class="component-desc">Sentiment, entity extraction</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📈</div>
+                            <div class="component-title">Time Series</div>
+                            <div class="component-desc">Forecasting, anomaly detection</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🎯</div>
+                            <div class="component-title">Recommendation</div>
+                            <div class="component-desc">Route optimization, resource allocation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 6: Agentic AI Core -->
+            <div class="layer">
+                <div class="layer-number">06</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🤖 Agentic AI Orchestration (Agentspace)</div>
+                        <div class="layer-description">
+                            Multi-agent system with autonomous decision-making, inter-agent communication, and hierarchical task delegation using LLM-powered reasoning.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">LLM Agents</span>
+                            <span class="tech-item">Multi-Agent Systems</span>
+                            <span class="tech-item">Workflow Orchestration</span>
+                            <span class="tech-item">Decision Trees</span>
+                        </div>
+                    </div>
+                    <div class="agent-ecosystem">
+                        <div class="agent-card">
+                            <div class="agent-title">🚦 Traffic Management Agent</div>
+                            <ul class="agent-capabilities">
+                                <li>Real-time congestion prediction (2-3 hours ahead)</li>
+                                <li>Dynamic signal optimization using reinforcement learning</li>
+                                <li>Multi-modal route planning and citizen notifications</li>
+                                <li>Integration with emergency services for priority routing</li>
+                            </ul>
+                            <div class="api-connections">
+                                <span class="api-badge">Traffic API</span>
+                                <span class="api-badge">Maps API</span>
+                                <span class="api-badge">Weather API</span>
+                            </div>
+                        </div>
+                        <div class="agent-card">
+                            <div class="agent-title">🌍 Environmental Agent</div>
+                            <ul class="agent-capabilities">
+                                <li>Air quality monitoring and pollution source identification</li>
+                                <li>Energy optimization across city infrastructure</li>
+                                <li>Climate impact assessment and mitigation strategies</li>
+                                <li>Automated alerts for environmental hazards</li>
+                            </ul>
+                            <div class="api-connections">
+                                <span class="api-badge">Environmental API</span>
+                                <span class="api-badge">Energy API</span>
+                                <span class="api-badge">Weather API</span>
+                            </div>
+                        </div>
+                        <div class="agent-card">
+                            <div class="agent-title">🏗️ Infrastructure Agent</div>
+                            <ul class="agent-capabilities">
+                                <li>Predictive maintenance using IoT sensor data</li>
+                                <li>Asset lifecycle management and budget optimization</li>
+                                <li>Structural health monitoring with computer vision</li>
+                                <li>Automated work order generation and scheduling</li>
+                            </ul>
+                            <div class="api-connections">
+                                <span class="api-badge">Asset API</span>
+                                <span class="api-badge">Maintenance API</span>
+                                <span class="api-badge">Vision API</span>
+                            </div>
+                        </div>
+                        <div class="agent-card">
+                            <div class="agent-title">🔒 Public Safety Agent</div>
+                            <ul class="agent-capabilities">
+                                <li>Real-time threat detection and risk assessment</li>
+                                <li>Automated emergency response coordination</li>
+                                <li>Crowd monitoring and event management</li>
+                                <li>Integration with law enforcement systems</li>
+                            </ul>
+                            <div class="api-connections">
+                                <span class="api-badge">Security API</span>
+                                <span class="api-badge">Emergency API</span>
+                                <span class="api-badge">Video API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 7: Security & Monitoring -->
+            <div class="layer security-layer">
+                <div class="layer-number">07</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">🛡️ Security & Monitoring Layer</div>
+                        <div class="layer-description">
+                            End-to-end security with zero-trust architecture, continuous monitoring, audit logging, and privacy-preserving analytics.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">Zero Trust</span>
+                            <span class="tech-item">Encryption at Rest/Transit</span>
+                            <span class="tech-item">Differential Privacy</span>
+                            <span class="tech-item">RBAC/ABAC</span>
+                        </div>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component">
+                            <div class="component-icon">🔐</div>
+                            <div class="component-title">Identity & Access</div>
+                            <div class="component-desc">Multi-factor authentication</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🛡️</div>
+                            <div class="component-title">Data Protection</div>
+                            <div class="component-desc">Encryption, tokenization</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">📊</div>
+                            <div class="component-title">Audit & Compliance</div>
+                            <div class="component-desc">SOC 2, GDPR compliance</div>
+                        </div>
+                        <div class="component">
+                            <div class="component-icon">🔍</div>
+                            <div class="component-title">Threat Detection</div>
+                            <div class="component-desc">ML-based anomaly detection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 8: Intelligent Interfaces -->
+            <div class="layer">
+                <div class="layer-number">08</div>
+                <div class="layer-content">
+                    <div class="layer-info">
+                        <div class="layer-title">📊 Intelligent Interfaces & Dashboards</div>
+                        <div class="layer-description">
+                            Real-time city operations center with AI-powered insights, predictive analytics, and autonomous action recommendations.
+                        </div>
+                        <div class="tech-stack">
+                            <span class="tech-item">React/Angular</span>
+                            <span class="tech-item">WebSocket Streaming</span>
+                            <span class="tech-item">D3.js Visualization</span>
+                            <span class="tech-item">Progressive Web App</span>
+                        </div>
+                    </div>
+                    <div class="monitoring-dashboard">
+                        <div class="dashboard-widget">
+                            <div class="widget-title">
+                                <span class="real-time-indicator"></span>
+                                Real-time City Pulse
+                            </div>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">1.2M</div>
+                                    <div class="metric-label">Active Sensors</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">15ms</div>
+                                    <div class="metric-label">Avg Response</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-widget">
+                            <div class="widget-title">Traffic Optimization</div>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">-18%</div>
+                                    <div class="metric-label">Congestion</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+25%</div>
+                                    <div class="metric-label">Throughput</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-widget">
+                            <div class="widget-title">Environmental Impact</div>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">-12%</div>
+                                    <div class="metric-label">CO2 Emissions</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+30%</div>
+                                    <div class="metric-label">Energy Efficiency</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
